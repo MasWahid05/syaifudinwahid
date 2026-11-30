@@ -458,7 +458,11 @@ const TESTIMONI = [
 (function isiTestimoni() {
   if (!TESTIMONI.length) return;
   const box = document.getElementById('testi'), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  box.innerHTML = TESTIMONI.map(t => `<blockquote class="tq rv"><p>${esc(t.teks)}</p><footer><span class="av">${esc((t.nama || '?').replace(/^((Ibu|Bapak|Bpk|Pak|Bu|Ir|Dr|Drs)\.?\s+)+/i, '')[0])}</span><span><b>${esc(t.nama)}</b> · ${esc(t.peran || '')}</span></footer></blockquote>`).join('');
+  // Urutan selang-seling: atlet → Podia → renang → Coach Planner → ulang
+  const grup = t => /Podia/i.test(t.peran) ? 1 : /Coach Planner/i.test(t.peran) ? 3 : /Victoria|renang/i.test(t.peran) ? 2 : 0;
+  const kel = [[], [], [], []]; TESTIMONI.forEach(t => kel[grup(t)].push(t));
+  const urut = []; for (let i = 0; kel.some(k => k[i]); i++) kel.forEach(k => k[i] && urut.push(k[i]));
+  box.innerHTML = urut.map(t => `<blockquote class="tq rv"><p>${esc(t.teks)}</p><footer><span class="av">${esc((t.nama || '?').replace(/^((Ibu|Bapak|Bpk|Pak|Bu|Ir|Dr|Drs)\.?\s+)+/i, '')[0])}</span><span><b>${esc(t.nama)}</b> · ${esc(t.peran || '')}</span></footer></blockquote>`).join('');
   document.getElementById('testimoni').removeAttribute('data-kosong');
 })();
 // Prestasi: hitung ulang dari data atlet SuperNova bila bisa dimuat
