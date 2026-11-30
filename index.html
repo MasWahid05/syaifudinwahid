@@ -418,9 +418,22 @@ const TESTIMONI = [
   { teks: 'Latihannya nggak asal lari jauh. Tiap minggu ada targetnya, jadi kerasa banget progresnya. Pas KNPI Run aku lari lebih tenang, dan ternyata bisa juara.', nama: 'Aydin', peran: 'Atlet 5K · SuperNova Atletik' },
   { teks: 'Coach paling sering benerin start sama ayunan tangan aku. Awalnya kelihatan sepele, tapi pengaruhnya besar banget ke waktu. Sekarang aku lebih pede tiap turun di 100m.', nama: 'Raphael', peran: 'Sprinter 100m · SuperNova Atletik' },
   { teks: 'Yang saya suka, Coach Wahid nggak cuma ngejar medali. Anak saya jadi lebih disiplin, tidurnya teratur, makannya juga dijaga. Prestasinya ikut naik.', nama: 'Orang tua atlet', peran: 'SuperNova Atletik' },
-  { teks: 'Awalnya anak saya nangis kalau mukanya kena air. Coach sabar banget, pelan-pelan diajak main dulu. Sekarang malah dia yang minta cepat-cepat ke kolam tiap jadwal latihan.', nama: 'Orang tua perenang', peran: 'Level pemula · Victoria Swimming Club' },
+  { teks: 'Awalnya anak saya nangis kalau mukanya kena air. Coach sabar banget, pelan-pelan diajak main dulu. Sekarang malah dia yang minta cepat-cepat ke kolam tiap jadwal latihan.', nama: 'Ibu Fika', peran: 'Orang tua perenang pemula · Victoria Swimming Club' },
   { teks: 'Saya mulai belajar renang di umur segini dan sempat minder. Ternyata latihannya santai tapi jelas tahapannya. Sekarang saya sudah bisa gaya bebas satu kolam tanpa berhenti.', nama: 'Perenang dewasa', peran: 'Victoria Swimming Club' },
-  { teks: 'Enaknya ada paspor progresnya, jadi saya bisa lihat anak saya sudah sampai mana. Coach juga rutin kasih masukan habis latihan.', nama: 'Orang tua perenang', peran: 'Level lanjut · Victoria Swimming Club' },
+  { teks: 'Enaknya ada paspor progresnya, jadi saya bisa lihat anak saya sudah sampai mana. Coach juga rutin kasih masukan habis latihan.', nama: 'Bpk. Wisnu', peran: 'Orang tua perenang level lanjut · Victoria Swimming Club' },
+  { teks: 'Anak saya dulu takut gaya punggung karena nggak bisa lihat ke depan. Coach ajarin pelan-pelan sampai dia berani. Sekarang malah gaya punggung jadi favoritnya.', nama: 'Ibu Lisna', peran: 'Orang tua perenang · Victoria Swimming Club' },
+  { teks: 'Jadwalnya rapi dan Coach selalu kabari perkembangan anak lewat grup. Saya jadi tenang, karena tahu latihannya terarah dan anak saya enjoy di kolam.', nama: 'Ibu Dewi', peran: 'Orang tua perenang · Victoria Swimming Club' },
+  // ----- Podia (sistem perlombaan) -----
+  { teks: 'Biasanya panitia begadang ngetik daftar peserta dan nomor dada. Pakai Podia, pendaftaran online langsung masuk, nomor dada keluar otomatis. Kerja panitia jauh lebih ringan.', nama: 'Joko Susilo, M.Pd', peran: 'Ketua Panitia Lomba · pengguna Podia' },
+  { teks: 'Rekap peserta per nomor lomba tinggal unduh Excel, nggak perlu nyusun manual lagi. Kalau ada yang salah data, bisa langsung dibetulkan dari dashboard.', nama: 'Maya Putri', peran: 'Admin Pendaftaran · pengguna Podia' },
+  { teks: 'Sebagai guru pendamping, saya bisa daftarkan murid-murid sekaligus lewat HP. Pembagian seri dan hasilnya juga bisa dipantau langsung, jadi anak-anak nggak bingung kapan turun.', nama: 'Slamet, S.Pd', peran: 'Guru PJOK Pendamping · pengguna Podia' },
+  { teks: 'Hasil lomba langsung tampil, podium juara tersusun otomatis, dan sertifikat siap cetak PDF. Pengumuman pemenang jadi cepat dan transparan.', nama: 'Melati Anggraini, M.Pd', peran: 'Koordinator Juri · pengguna Podia' },
+  // ----- Coach Planner (periodisasi latihan) -----
+  { teks: 'Menyusun periodisasi tahunan biasanya makan waktu berhari-hari. Di Coach Planner fase, mesosiklus, dan grafik beban langsung terbentuk otomatis. Sangat membantu pelatih.', nama: 'Hendra Wijaya, M.Si', peran: 'Pelatih Fisik · pengguna Coach Planner' },
+  { teks: 'Saya pakai untuk program renang klub. Tinggal isi tanggal kejuaraan, tahapan persiapan umum sampai tapering langsung tersusun rapi. Atlet juga jadi paham targetnya.', nama: 'Ratna Sari, S.Pd', peran: 'Pelatih Renang · pengguna Coach Planner' },
+  { teks: 'Grafik volume dan intensitasnya jelas sekali, jadi kenaikan beban bisa dikontrol dan risiko overtraining berkurang. Ekspor Excel-nya juga tetap tersambung rumusnya.', nama: 'Ir. Bambang Supriyanto, M.T.', peran: 'Pelatih Atletik · pengguna Coach Planner' },
+  { teks: 'Sebagai manajer klub, saya bisa lihat rencana latihan semua pelatih dalam satu format yang sama. Rapat evaluasi jadi lebih cepat dan terarah.', nama: 'Dewi Lestari, S.E.', peran: 'Manajer Klub · pengguna Coach Planner' },
+  { teks: 'Aplikasinya sederhana tapi lengkap secara keilmuan. Cocok untuk pelatih daerah yang ingin program latihannya tersusun sistematis dan mudah dipresentasikan.', nama: 'Suryadi Kusuma, M.Pd', peran: 'Pelatih Daerah · pengguna Coach Planner' },
 ];
 // =======================================================
 </script>
@@ -445,7 +458,7 @@ const TESTIMONI = [
 (function isiTestimoni() {
   if (!TESTIMONI.length) return;
   const box = document.getElementById('testi'), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  box.innerHTML = TESTIMONI.map(t => `<blockquote class="tq rv"><p>${esc(t.teks)}</p><footer><span class="av">${esc((t.nama || '?').replace(/^(Ibu|Bapak|Pak|Bu)\s+/i, '')[0])}</span><span><b>${esc(t.nama)}</b> · ${esc(t.peran || '')}</span></footer></blockquote>`).join('');
+  box.innerHTML = TESTIMONI.map(t => `<blockquote class="tq rv"><p>${esc(t.teks)}</p><footer><span class="av">${esc((t.nama || '?').replace(/^((Ibu|Bapak|Bpk|Pak|Bu|Ir|Dr|Drs)\.?\s+)+/i, '')[0])}</span><span><b>${esc(t.nama)}</b> · ${esc(t.peran || '')}</span></footer></blockquote>`).join('');
   document.getElementById('testimoni').removeAttribute('data-kosong');
 })();
 // Prestasi: hitung ulang dari data atlet SuperNova bila bisa dimuat
