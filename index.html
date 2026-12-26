@@ -123,15 +123,29 @@ em{font-style:italic;color:var(--wine)}
 .all-ath:hover{text-decoration:underline}
 .share{justify-self:center;display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:.6rem 1.3rem;border-radius:999px;border:1px solid var(--line);background:var(--card);font:600 .9rem var(--sans);color:var(--ink);cursor:pointer;margin-top:8px}
 .share:hover{border-color:var(--gold2)}
-/* ===== kontak & media sosial ===== */
-#kontak{display:grid;justify-items:center;gap:12px;margin-top:-2px}
-.chat{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:.7rem 1.5rem .7rem 1.1rem;border-radius:999px;background:linear-gradient(135deg,#1faa59,#128c4a);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 16px 30px -16px rgba(18,140,74,.85);transition:transform .2s}
-.chat:hover{transform:translateY(-2px)}
-.chat svg{width:24px;height:24px}
-.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
-.soc a{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:0 10px 22px -18px rgba(60,20,20,.6);transition:transform .2s,border-color .2s,color .2s}
-.soc a:hover{transform:translateY(-3px);border-color:var(--gold2);color:var(--wine)}
-.soc svg{width:22px;height:22px}
+/* ===== kontak & media sosial (kartu penutup) ===== */
+#kontak{margin-top:18px;border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 50px -34px rgba(125,18,24,.7)}
+.kt-top{position:relative;overflow:hidden;min-height:214px;display:flex;align-items:center;padding:26px 24px;color:#fff;background:repeating-radial-gradient(circle at 84% 46%,transparent 0 26px,rgba(255,236,200,.1) 27px 28px),radial-gradient(120% 130% at 84% 30%,#e2575c 0%,#b3262d 48%,#7d1218 100%)}
+.kt-tx{position:relative;z-index:1;width:59%}
+.kt-eb{font-size:.78rem;font-weight:700;color:var(--gold2)}
+.kt-tx h2{margin:.35rem 0 .55rem;font-size:clamp(1.55rem,6.6vw,2.1rem);text-wrap:balance}
+.kt-tx h2 em{color:var(--gold2)}
+.kt-tx p{margin:0;font-size:.9rem;line-height:1.5;color:#ffe9e2}
+.kt-ph{position:absolute;right:max(-20px,-6%);top:12px;transform:translateY(-17%);width:min(56%,212px);max-width:none;height:auto;filter:drop-shadow(0 16px 20px rgba(60,10,14,.5));pointer-events:none}
+.kt-bd{display:grid;gap:12px;padding:16px}
+.chat{display:flex;align-items:center;justify-content:center;gap:.65rem;min-height:56px;padding:.7rem 1rem;border-radius:18px;background:#0f7a40;color:#fff;font-weight:700;font-size:1.02rem;text-decoration:none;box-shadow:0 16px 26px -16px rgba(15,122,64,.9);transition:transform .2s,background .2s}
+.chat:hover{transform:translateY(-2px);background:#0c6936}
+.chat svg{width:25px;height:25px;flex:none}
+.soc{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.soc li{flex:1 1 0;min-width:0}
+.soc a{display:grid;justify-items:center;gap:2px;padding:14px 4px 12px;border-radius:18px;background:var(--bg);border:1px solid var(--line);text-align:center;text-decoration:none;transition:transform .2s,border-color .2s}
+.soc a:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.si{display:grid;place-items:center;width:44px;height:44px;margin-bottom:6px;border-radius:14px;color:#fff}
+.si svg{width:23px;height:23px}
+.si.instagram{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
+.si.tiktok{background:#111}.si.youtube{background:#e02020}.si.email{background:#1d3f5c}
+.soc b{font-size:.88rem;line-height:1.3}
+.soc small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.74rem;color:var(--mut)}
 [data-kosong]{display:none!important}
 #testimoni,#qr{display:grid;gap:12px}
 h2.sec{font:700 .72rem var(--sans);margin:14px 4px 0}
@@ -257,17 +271,6 @@ main{position:relative;z-index:1}
   <!-- Penghitung pengunjung (Firestore stats/profil, mulai 148). Tersembunyi bila belum bisa dibaca. -->
   <p id="visits" data-kosong aria-live="polite"><span class="vdot"></span><b id="vnum">148</b> profile visits</p>
 
-  <!-- KONTAK: isi di objek KONTAK pada skrip paling bawah. Yang kosong otomatis disembunyikan. -->
-  <nav id="kontak" class="rv" aria-label="Kontak dan media sosial">
-    <a class="chat" data-k="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>Chat Coach</a>
-    <ul class="soc">
-      <li><a data-k="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
-      <li><a data-k="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.1a7.6 7.6 0 0 1-4-1.2v6.3A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3z"/></svg></a></li>
-      <li><a data-k="youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1.1 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .4-4.8 29 29 0 0 0-.4-4.8zM9.8 15V9l5.7 3z"/></svg></a></li>
-      <li><a data-k="email" href="#" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a></li>
-    </ul>
-  </nav>
-
   <div class="sec rv" style="animation-delay:2.08s">Credentials</div>
   <ol class="cred rv" style="animation-delay:2.12s">
     <li><span class="ci" style="--c:#fdecea">🏃🏼</span><div><b>Athletics Coach</b><small>PASI Kota Tangerang · <a href="https://instagram.com/pasi_kotatangerang" target="_blank" rel="noopener">@pasi_kotatangerang</a></small></div><span class="ct">Coach</span></li>
@@ -291,6 +294,27 @@ main{position:relative;z-index:1}
     <h2 class="sec rv" id="testi-h">What parents &amp; athletes say</h2>
     <div class="testi" id="testi"></div>
   </section>
+
+  <!-- KONTAK: isi di objek KONTAK pada skrip paling bawah. Yang kosong otomatis disembunyikan. -->
+  <nav id="kontak" class="rv" aria-labelledby="kontak-h">
+    <div class="kt-top">
+      <div class="kt-tx">
+        <span class="kt-eb">Get in touch</span>
+        <h2 id="kontak-h">Let’s train, learn <em>&amp; build.</em></h2>
+        <p>Swim lessons, athletics, PE teaching or my apps. Just ask.</p>
+      </div>
+      <img class="kt-ph" src="assets/wahid-cutout.webp" alt="" width="627" height="1114" loading="lazy">
+    </div>
+    <div class="kt-bd">
+      <a class="chat" data-k="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span>Chat Coach on WhatsApp</span></a>
+      <ul class="soc">
+        <li><a data-k="instagram" href="#" target="_blank" rel="noopener"><span class="si instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><b>Instagram</b><small>@mas.wahidd</small></a></li>
+        <li><a data-k="tiktok" href="#" target="_blank" rel="noopener"><span class="si tiktok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.1a7.6 7.6 0 0 1-4-1.2v6.3A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3z"/></svg></span><b>TikTok</b><small>@mas.wahidd</small></a></li>
+        <li><a data-k="youtube" href="#" target="_blank" rel="noopener"><span class="si youtube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1.1 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .4-4.8 29 29 0 0 0-.4-4.8zM9.8 15V9l5.7 3z"/></svg></span><b>YouTube</b><small>Watch videos</small></a></li>
+        <li><a data-k="email" href="#"><span class="si email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><b>Email</b><small>Write to me</small></a></li>
+      </ul>
+    </div>
+  </nav>
 
   <aside id="qr" aria-labelledby="qr-h">
     <h2 class="sec rv" id="qr-h">Scan &amp; share</h2>
