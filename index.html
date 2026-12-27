@@ -85,15 +85,6 @@ em{font-style:italic;color:var(--wine)}
 .kicker{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .kicker:before,.kicker:after{content:"";width:22px;height:1px;background:currentColor}
 .id p b{color:var(--ink)}
-.cred{list-style:none;margin:0;padding:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 24px -22px rgba(60,20,20,.6)}
-.cred li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
-.cred li:first-child{border-top:0}
-.cred .ci{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;background:var(--c)}
-.cred div{flex:1;min-width:0}
-.cred b{display:block;font:600 1.02rem/1.25 var(--serif)}
-.cred small{display:block;color:var(--mut);font-size:.82rem;line-height:1.4}
-.cred small a{color:var(--wine);font-weight:600;text-decoration:none}
-.cred small a:hover{text-decoration:underline}
 .link.club{background:#1c2f63;color:#fff;border-color:transparent;box-shadow:0 14px 28px -20px rgba(28,47,99,.8)}
 .link.club small{color:#c9d3ee}.link.club .ic{background:transparent;padding:0}.link.club .ar{color:#d7bf8a}
 .link.planner{background:linear-gradient(135deg,#0f766e,#16a394);color:#fff;border-color:transparent;box-shadow:0 14px 28px -20px rgba(15,118,110,.85)}
@@ -267,12 +258,6 @@ main{position:relative;z-index:1}
 
   <!-- Penghitung pengunjung (Firestore stats/profil, mulai 148). Tersembunyi bila belum bisa dibaca. -->
   <p id="visits" data-kosong aria-live="polite"><span class="vdot"></span><b id="vnum">148</b> profile visits</p>
-
-  <div class="sec rv" style="animation-delay:2.08s">Credentials</div>
-  <ol class="cred rv" style="animation-delay:2.12s">
-    <li><span class="ci" style="--c:#fdecea">🏃🏼</span><div><b>Athletics &amp; Swimming Coach</b><small><a href="https://instagram.com/pasi_kotatangerang" target="_blank" rel="noopener">PASI Kota Tangerang</a> · Head Coach, Victoria Swimming Club</small></div></li>
-    <li><span class="ci" style="--c:#fff4d6">🎓</span><div><b>Master of Sports Education</b><small>S2 STKIP · S1 Universitas Negeri Jakarta (UNJ)</small></div></li>
-  </ol>
 
   <div class="sec rv" style="animation-delay:2.16s">Coaching &amp; main hub</div>
   <div class="links">
@@ -482,7 +467,7 @@ document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classLis
 setTimeout(() => document.querySelectorAll('.rv:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }), 5200);
 
 // 4) Sorotan cahaya mengikuti jari/mouse pada kartu
-document.querySelectorAll('.link,.cred li,.athc').forEach(el => {
+document.querySelectorAll('.link').forEach(el => {
   el.classList.add('lite');
   const mv = e => { const r = el.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; el.style.setProperty('--x', (p.clientX - r.left) + 'px'); el.style.setProperty('--y', (p.clientY - r.top) + 'px'); };
   el.addEventListener('pointermove', mv);
